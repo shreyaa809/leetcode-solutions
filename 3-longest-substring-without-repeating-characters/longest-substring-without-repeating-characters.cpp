@@ -3,40 +3,21 @@ public:
     int lengthOfLongestSubstring(string s) 
     {
         int n=s.length();
-        if (n==1||n==0)
-        return n;
-        map<char,int>mpp;
-        int count=0,c=0;
-        int i=0,j=i;
-        while (i<n&&j<n)
+        unordered_map<int,int>mpp;
+        int left=0,right=0;
+        int ans=0;
+        for (right=0;right<n;right++)
         {
-            if (mpp.find(s[j])==mpp.end())
+            if (mpp.find(s[right])!=mpp.end())
             {
-                mpp[s[j]]=j;
-                c++;
-                j++;
-
+               left=max(mpp[s[right]]+1,left);
+                
             }
-            else
-            {
-                if (mpp[s[j]]<i)
-                {
-                    c++;
-                    mpp[s[j]]=j;
-                    j++;
-                    
-                    continue;
-                }
-                count=max(count,c);
-                c=j-mpp[s[j]];
-                i=mpp[s[j]]+1;
-                mpp[s[j]]=j;
-                j++;
-            
-            }
+            mpp[s[right]]=right;
+            ans=max(ans,right-left+1);
+           
         }
-        //if whole string unique
-        count=max(count,c);
-        return count;
+        
+        return ans;
     }
 };
