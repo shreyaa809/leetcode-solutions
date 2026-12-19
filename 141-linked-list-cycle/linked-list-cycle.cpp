@@ -10,24 +10,18 @@ class Solution {
 public:
     bool hasCycle(ListNode *head) 
     {
-        //rabbit and hare concept-> slow and fast pointers
         ListNode* slow=head;
-        if (head==NULL||head->next==NULL)
+        if (head==NULL)
         return false;
         ListNode* fast=head->next;
-
-        ListNode* temp=head;
-        
-
         while (fast!=NULL&&fast->next!=NULL)
         {
-            
-            if (fast==slow)
+            if (slow==fast)
             return true;
             slow=slow->next;
+            
             fast=fast->next->next;
         }
         return false;
-
     }
 };
