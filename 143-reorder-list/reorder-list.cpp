@@ -10,10 +10,10 @@
  */
 class Solution {
 public:
-    ListNode* reverseList(ListNode* head)
+    ListNode* reverseNode(ListNode* head)
     {
-        ListNode* prev=NULL;
         ListNode* curr=head;
+        ListNode* prev=NULL;
         ListNode* next=NULL;
         while (curr)
         {
@@ -26,32 +26,27 @@ public:
     }
     void reorderList(ListNode* head) 
     {
-        if(head == NULL || head->next == NULL)
-            return;
+        if (!head||!head->next)
+        return;
         ListNode* temp=head;
         ListNode* slow=head;ListNode* fast=head->next;
-        ListNode* last;
         while (fast&&fast->next)
         {
-            last=slow;
             slow=slow->next;
             fast=fast->next->next;
         }
-       
-        ListNode* second=reverseList(slow->next);
-         slow->next=NULL; //breaking bond
-        ListNode* first = head;
-        while(second)
+        ListNode* second=reverseNode(slow);
+        slow->next=NULL;
+        ListNode* first=head;
+        while (first&&second)
         {
-            ListNode* firstNext = first->next;
-            ListNode* secondNext = second->next;
+            ListNode* first_next=first->next;
+            ListNode* second_next=second->next;
 
-            first->next = second;
-            second->next = firstNext;
-
-            first = firstNext;
-            second = secondNext;
+            first->next=second;
+            second->next=first_next;
+            first=first_next;
+            second=second_next;
         }
-      
     }
 };
