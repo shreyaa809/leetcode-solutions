@@ -10,48 +10,32 @@
  */
 class Solution {
 public:
-    ListNode* reverseList(ListNode* head)
-    {
-        if (head==NULL||head->next==NULL)
-        return head;
-        ListNode* temp=head;
-        ListNode* prev=NULL;
-        ListNode* front;
-        while (temp!=NULL)
-        {
-            front=temp->next;
-            temp->next=prev;
-            prev=temp;
-            temp=front;
-        }
-        return prev;
-    }
     ListNode* removeNthFromEnd(ListNode* head, int n) 
     {
-        ListNode* newHead=reverseList(head);
-        ListNode* temp=newHead;
-        int i=1;
-        if (head==NULL)
-        return NULL;
-        if (n==1)
+        ListNode* temp=head;
+        int sz=0;
+        while (temp)
         {
-            if (newHead->next==NULL)
-            return NULL;
-            ListNode* headd=newHead->next;
-            newHead->next=NULL;
-            delete newHead;
-            return reverseList(headd);
+            sz++;
+            temp=temp->next;
         }
-        while (i<n-1)
+        temp=head;
+        sz=sz-n;
+        if (sz==0)
+        return head->next;
+        while (true)
         {
-        i++;
-        temp=temp->next;
+            if (sz==1)
+            {
+                if (temp->next)
+                temp->next=temp->next->next;
+                else
+                temp->next=NULL;
+                return head;
+            }
+            sz--;
+            temp=temp->next;
         }
-        ListNode* no=temp->next;
-        temp->next=temp->next->next;
-        no->next=NULL;
-        delete no;
-        return reverseList(newHead);
-       
+        return head;
     }
 };
