@@ -2,26 +2,27 @@ class Solution {
 public:
     bool isValid(string s) 
     {
-        int n=s.size();
-        stack<int>st;
-        for (int i=0;i<n;i++)
+        stack<char>st;
+        for (int i=0;i<s.length();i++)
         {
             char ch=s[i];
+            char tp=st.empty()?'\0':st.top();
             if (ch=='('||ch=='{'||ch=='[')
             st.push(ch);
             else
             {
-                if (!st.empty()&&(ch==')'&&st.top()=='('||ch=='}'&&st.top()=='{'||ch==']'&&st.top()=='['))
-                {
-                    st.pop();
-                    continue;
-                }
+                if (ch==')'&&tp=='(')
+                st.pop();
+                else if (ch=='}'&&tp=='{')
+                st.pop();
+                else if (ch==']'&&tp=='[')
+                st.pop();
                 else
                 return false;
-                
             }
         }
-        return (st.empty());
-         
+        if (!st.empty())
+        return false;
+        return true;
     }
 };
