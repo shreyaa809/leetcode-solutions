@@ -18,26 +18,25 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) 
     {
-        Node* ans=new Node(-1);
-        unordered_map<Node*,Node*>mpp; //old,correspondin new
+        unordered_map<Node*,Node*>mpp;
+        Node* temp=head;
         Node* newHead=new Node(-1);
-        Node* newh=newHead;
-        Node* oldh=head;
-        while (oldh)
+        Node* ntemp=newHead;
+        while (temp)
         {
-            newh->next=new Node(oldh->val);
-            mpp[oldh]=newh->next;
-            oldh=oldh->next;
-            newh=newh->next;
+            ntemp->next=new Node(temp->val);
+            mpp[temp]=ntemp->next;
+            ntemp=ntemp->next;
+            temp=temp->next;
         }
-        oldh=head;newh=newHead->next;
-        while (oldh)
+        temp=head;
+        ntemp=newHead->next;
+        while (temp)
         {
-            newh->random=mpp[oldh->random];
-            newh=newh->next;
-            oldh=oldh->next;
+            ntemp->random=mpp[temp->random];
+            ntemp=ntemp->next;
+            temp=temp->next;
         }
         return newHead->next;
-
     }
 };
